@@ -228,6 +228,11 @@ end
 @testset "arithmetic" begin
     @test BFloat16(0.2) * BFloat16(5.0) == BFloat16(1.0)
     @test BFloat16(1.0) / BFloat16(5.0) == BFloat16(0.2)
+    @test mod(BFloat16(1f0), 1) === BFloat16(0)
+    @test BFloat16(-5.5) % BFloat16(2) === BFloat16(-1.5)
+    @test mod(BFloat16(-5.5), 2) === BFloat16(0.5)
+    @test rem(BFloat16(-4), BFloat16(2)) === BFloat16(-0.0)
+    @test isnan(rem(BFloat16(1), BFloat16(0)))
     @test inv(BFloat16(5.0)) == BFloat16(0.2)
     @test zero(BFloat16) == BFloat16(0.0f0)
     @test one(BFloat16) == BFloat16(1.0)
